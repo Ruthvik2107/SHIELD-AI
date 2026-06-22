@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHIELD AI | Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/chatbot.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="grid-overlay" aria-hidden="true"></div>
+  <div class="app-layout">
+    <aside class="sidebar glass" style="border-radius:0;border-top:none;border-bottom:none;border-left:none;">
+      <div class="sidebar-brand">
+        <div class="logo-icon">SA</div>
+        <div>
+          <h1>SHIELD AI</h1>
+          <span>Cyber Assistant</span>
+        </div>
+      </div>
+      <ul class="nav-links">
+        <li><a href="dashboard.html" class="active">💬 Chat</a></li>
+        <li><a href="faq.html">📚 FAQ Training</a></li>
+        <li><a href="settings.html">⚙️ Settings</a></li>
+      </ul>
+      <button type="button" class="btn btn-ghost" id="logout-btn" style="width:100%;">Logout</button>
+    </aside>
+    <main class="main-content">
+      <header class="page-header">
+        <h2>Security Chat</h2>
+        <p>Ask about threats, phishing, passwords, malware, and network security.</p>
+      </header>
+      <div class="stats-grid">
+        <div class="stat-card glass">
+          <div class="label">Sessions</div>
+          <div class="value" id="stat-sessions">0</div>
+        </div>
+        <div class="stat-card glass">
+          <div class="label">Language</div>
+          <div class="value" id="stat-lang" style="font-size:1.25rem;">EN</div>
+        </div>
+        <div class="stat-card glass">
+          <div class="label">Status</div>
+          <div class="value" style="font-size:1rem;color:var(--success);">Online</div>
+        </div>
+      </div>
+      <div class="chat-layout">
+        <aside class="chat-sessions glass" id="session-list" aria-label="Chat history">
+          <button type="button" class="btn btn-ghost btn-sm" id="new-chat-btn" style="width:100%;margin-bottom:8px;">+ New Chat</button>
+        </aside>
+        <section class="chat-panel glass" aria-label="Chat panel">
+          <header class="chat-header">
+            <div class="avatar-wrap">
+              <div class="chat-avatar" aria-hidden="true">AI</div>
+              <div>
+                <strong>SHIELD AI</strong>
+                <div class="chat-status">Ready</div>
+              </div>
+            </div>
+            <div class="chat-controls">
+              <select id="response-language" aria-label="Response language">
+                <option value="en">English</option>
+                <option value="hi">Hindi</option>
+                <option value="te">Telugu</option>
+                <option value="ta">Tamil</option>
+                <option value="fr">French</option>
+                <option value="es">Spanish</option>
+                <option value="de">German</option>
+              </select>
+              <select id="voice-gender" aria-label="Voice type">
+                <option value="female">Female voice</option>
+                <option value="male">Male voice</option>
+              </select>
+              <div class="voice-visualizer hidden" id="voice-viz" aria-hidden="true">
+                <span class="voice-bar"></span>
+                <span class="voice-bar"></span>
+                <span class="voice-bar"></span>
+                <span class="voice-bar"></span>
+                <span class="voice-bar"></span>
+              </div>
+              <button type="button" class="icon-btn" id="mic-btn" title="Voice input" aria-label="Start voice input">🎤</button>
+              <button type="button" class="icon-btn" id="speak-btn" title="Read last reply" aria-label="Speak last response">🔊</button>
+            </div>
+          </header>
+          <div class="messages" id="messages" role="log" aria-live="polite"></div>
+          <div class="chat-input-area">
+            <textarea id="chat-input" rows="1" placeholder="Ask a cybersecurity question..." aria-label="Message input"></textarea>
+            <button type="button" class="btn btn-primary" id="send-btn">Send</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="js/app.js"></script>
+  <script src="js/translate.js"></script>
+  <script src="js/voice.js"></script>
+  <script src="js/chatbot.js"></script>
+</body>
+</html>
