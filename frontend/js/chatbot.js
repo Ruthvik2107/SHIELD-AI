@@ -2,7 +2,37 @@
  * SHIELD AI — Chat UI, typing effect, history
  */
 document.addEventListener('DOMContentLoaded', () => {
-  if (!ShieldApp.requireAuth()) return;
+
+    const params = new URLSearchParams(window.location.search);
+
+    const isGuest = params.get("guest") === "true";
+// =========================
+// GUEST MODE
+// =========================
+
+if (isGuest) {
+// Hide FAQ Training
+document.getElementById("faq-menu")?.remove();
+
+// Hide Settings
+document.getElementById("settings-menu")?.remove();
+
+// Hide Logout
+document.getElementById("logout-btn")?.remove();
+
+// Hide User Profile
+document.getElementById("user-profile")?.remove();
+
+// Hide Sessions Card
+document.getElementById("stat-sessions")
+    ?.closest(".stat-card")
+    ?.remove();
+
+}
+
+    if (!isGuest) {
+        if (!ShieldApp.requireAuth()) return;
+    }
 
   const messagesEl = document.getElementById('messages');
   const inputEl = document.getElementById('chat-input');
@@ -20,12 +50,43 @@ document.addEventListener('DOMContentLoaded', () => {
   let lastAssistantReply = '';
   let isSending = false;
 
-  const user = ShieldApp.getUser();
-  if (user?.preferredLanguage) {
-    langSelect.value = user.preferredLanguage;
-    statLang.textContent = user.preferredLanguage.toUpperCase();
-  }
+ const user = ShieldApp.getUser();
 
+// ================================
+// LOAD USER PROFILE (TOP RIGHT)
+// ================================
+
+if (user) {
+
+  const profileName =
+    document.getElementById("profile-name");
+
+  const profileEmail =
+    document.getElementById("profile-email");
+
+  const userAvatar =
+    document.getElementById("user-avatar");
+
+  if (profileName)
+    profileName.textContent =
+      user.username || "User";
+
+  if (profileEmail)
+    profileEmail.textContent =
+      user.email || "";
+
+  if (userAvatar)
+    userAvatar.textContent =
+      (user.username || "U")
+        .charAt(0)
+        .toUpperCase();
+
+}
+
+if (user?.preferredLanguage) {
+  langSelect.value = user.preferredLanguage;
+  statLang.textContent = user.preferredLanguage.toUpperCase();
+}
   const formatTime = (d = new Date()) =>
     d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
@@ -85,16 +146,29 @@ document.addEventListener('DOMContentLoaded', () => {
     statSessions.textContent = String(chats.length);
   };
 
-  const loadHistory = async () => {
-    try {
-      const data = await ShieldApp.api('/api/chat/history');
-      renderSessions(data.chats || []);
-    } catch {
-      /* ignore */
-    }
-  };
+const loadHistory = async () => {
 
-  const loadChat = async (id) => {
+    // Guest users don't have chat history
+    if (isGuest) return;
+
+    try {
+
+        const data = await ShieldApp.api('/api/chat/history');
+
+        renderSessions(data.chats || []);
+
+    } catch {
+
+        /* ignore */
+
+    }
+
+};
+ const loadChat = async (id) => {
+
+    // Guests cannot open previous chats
+    if (isGuest) return;
+
     try {
       const data = await ShieldApp.api(`/api/chat/${id}`);
       currentChatId = data.chat._id;
@@ -123,29 +197,51 @@ document.addEventListener('DOMContentLoaded', () => {
     showTyping();
 
     try {
-      const data = await ShieldApp.api('/api/chat/message', {
-        method: 'POST',
-        body: JSON.stringify({
+  let endpoint;
 
-  message: text,
+let payload;
 
-  chatId: currentChatId,
+if (isGuest) {
 
-  customerId:
-    localStorage.getItem(
-      'customerId'
-    ),
+    endpoint = "/api/chat/guest";
 
-  sessionId:
-    ShieldApp.getSessionId(),
+    payload = {
 
-  targetLanguage:
-    langSelect.value,
+        message: text
 
-}),
-      });
+    };
 
-      currentChatId = data.chatId;
+} else {
+
+    endpoint = "/api/chat/message";
+
+    payload = {
+
+        message: text,
+
+        chatId: currentChatId,
+
+        customerId: localStorage.getItem("customerId"),
+
+        sessionId: ShieldApp.getSessionId(),
+
+        targetLanguage: langSelect.value,
+
+    };
+
+}
+
+const data = await ShieldApp.api(endpoint, {
+
+    method: "POST",
+
+    body: JSON.stringify(payload),
+
+});
+
+      if (!isGuest) {
+    currentChatId = data.chatId;
+}
       hideTyping();
 
       const meta = data.meta
@@ -218,6 +314,56 @@ document.addEventListener('DOMContentLoaded', () => {
     statLang.textContent = langSelect.value.toUpperCase();
   });
 
-  loadHistory();
-  newChatBtn.click();
+  if (!isGuest) {
+
+    loadHistory();
+
+}
+
+newChatBtn.click();
+
+// ================================
+// PROFILE DROPDOWN
+// ================================
+
+const userProfile =
+document.getElementById("user-profile");
+
+const profileDropdown =
+document.getElementById("profile-dropdown");
+
+const profileLogout =
+document.getElementById("profile-logout");
+
+if(userProfile){
+
+userProfile.addEventListener("click",()=>{
+
+profileDropdown.classList.toggle("show");
+
 });
+
+}
+
+document.addEventListener("click",(e)=>{
+
+if(userProfile && !userProfile.contains(e.target)){
+
+profileDropdown?.classList.remove("show");
+
+}
+
+});
+
+if(profileLogout){
+
+profileLogout.addEventListener("click",()=>{
+
+ShieldApp.clearAuth();
+
+window.location.href="login.html";
+
+});
+
+}
+});  

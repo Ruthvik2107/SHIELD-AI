@@ -20,17 +20,82 @@
         </div>
       </div>
       <ul class="nav-links">
-        <li><a href="dashboard.html" class="active">💬 Chat</a></li>
-        <li><a href="faq.html">📚 FAQ Training</a></li>
-        <li><a href="settings.html">⚙️ Settings</a></li>
-      </ul>
+
+    <li>
+        <a href="dashboard.html" class="active">
+            💬 Chat
+        </a>
+    </li>
+
+    <li id="faq-menu">
+        <a href="faq.html">
+            📚 FAQ Training
+        </a>
+    </li>
+
+    <li id="settings-menu">
+        <a href="settings.html">
+            ⚙️ Settings
+        </a>
+    </li>
+
+</ul>
       <button type="button" class="btn btn-ghost" id="logout-btn" style="width:100%;">Logout</button>
     </aside>
     <main class="main-content">
-      <header class="page-header">
+      <header class="dashboard-header">
+
+    <div class="header-left">
+
         <h2>Security Chat</h2>
+
         <p>Ask about threats, phishing, passwords, malware, and network security.</p>
-      </header>
+
+    </div>
+
+    <div class="user-profile" id="user-profile">
+
+    <div class="user-avatar" id="user-avatar">
+        U
+    </div>
+
+    <div class="user-info">
+
+        <h3 id="profile-name">
+            User
+        </h3>
+
+        <span id="profile-email">
+            user@email.com
+        </span>
+
+    </div>
+
+    <div class="profile-menu">
+
+        ▼
+
+    </div>
+
+    <div class="profile-dropdown" id="profile-dropdown">
+
+        <a href="settings.html">
+
+            ⚙ Settings
+
+        </a>
+
+        <button id="profile-logout">
+
+            🚪 Logout
+
+        </button>
+
+    </div>
+
+</div>
+
+</header>
       <div class="stats-grid">
         <div class="stat-card glass">
           <div class="label">Sessions</div>

@@ -210,3 +210,65 @@ exports.detectLanguage = async (req, res) => {
     language: detectLanguage(text || ''),
   });
 };
+// =====================================
+// GUEST CHAT
+// =====================================
+
+exports.guestMessage = async (req, res) => {
+
+  try {
+
+    const { message } = req.body;
+
+    if (!message?.trim()) {
+
+      return res.status(400).json({
+        success: false,
+        message: "Message is required",
+      });
+
+    }
+
+    const detectedLang = detectLanguage(message);
+
+    const ai = await processMessage(message, {
+      guest: true,
+    });
+
+    return res.json({
+
+      success: true,
+
+      reply: ai.reply,
+
+      meta: {
+
+        intent: ai.intent,
+
+        confidence: ai.confidence,
+
+        sentiment: ai.sentiment,
+
+        detectedLanguage: detectedLang,
+
+        source: ai.source,
+
+      },
+
+    });
+
+  } catch (err) {
+
+    console.error(err);
+
+    return res.status(500).json({
+
+      success: false,
+
+      message: err.message,
+
+    });
+
+  }
+
+};

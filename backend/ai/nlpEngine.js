@@ -85,9 +85,13 @@ const { normalized } =
     'CUSTOMER ID:',
     context.customerId
   );
+  const sentiment = analyzeSentiment(text);
+ // =========================
+// GUEST USER
+// =========================
 
-  const sentiment =
-    analyzeSentiment(text);
+const isGuest =
+  context.guest === true;
 
   const sessionId =
     context.sessionId || 'default';
@@ -268,7 +272,50 @@ const { normalized } =
       };
     }
   }
+// =========================
+// GUEST RESTRICTIONS
+// =========================
 
+if (isGuest) {
+
+  if (
+
+    normalized.includes("my plan") ||
+
+    normalized.includes("current plan") ||
+
+    normalized.includes("subscription") ||
+
+    normalized.includes("storage") ||
+
+    normalized.includes("gb used") ||
+
+    normalized.includes("sessions") ||
+
+    normalized.includes("logs") ||
+
+    normalized.includes("api")
+
+  ) {
+
+    return {
+
+      reply:
+        "Please sign in to view your subscription details and customer information.",
+
+      intent: "guest.restricted",
+
+      confidence: 0.99,
+
+      sentiment,
+
+      source: "guest",
+
+    };
+
+  }
+
+}
   // =========================
   // CUSTOMER DATA
   // =========================
